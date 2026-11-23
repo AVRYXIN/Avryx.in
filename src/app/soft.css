@@ -1,0 +1,74 @@
+/* =====================================================
+   SOFT LAYER: smooth + soft finish on top of globals.css
+   (aurora glow, glass surfaces, eased reveals, Lenis hooks)
+   ===================================================== */
+:root{
+  --ease-soft:cubic-bezier(.22,1,.36,1);
+  --glass-card:rgba(255,251,240,.62);
+  --shadow-soft:0 1px 2px rgba(27,42,74,.04),0 10px 30px rgba(27,42,74,.07),0 30px 60px rgba(27,42,74,.06);
+  --shadow-soft-hover:0 2px 4px rgba(27,42,74,.05),0 18px 44px rgba(27,42,74,.12),0 40px 80px rgba(27,42,74,.10);
+}
+
+/* Lenis owns the easing, so native smooth scrolling is off */
+html{ scroll-behavior:auto !important; }
+html.lenis, html.lenis body{ height:auto; }
+.lenis.lenis-smooth{ scroll-behavior:auto !important; }
+.lenis.lenis-stopped{ overflow:hidden; }
+
+::selection{ background:rgba(255,111,97,.28); color:var(--navy-900); }
+:focus-visible{ outline:3px solid rgba(255,111,97,.6); outline-offset:3px; }
+
+/* Returning visitors skip the intro without a flash */
+.intro-seen .intro{ display:none; }
+.intro-seen .page{ opacity:1; animation:none; }
+
+/* Aurora: slow, blurred colour fields behind the content */
+.aurora{ position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden; }
+.aurora i{ position:absolute; border-radius:50%; filter:blur(90px); opacity:.5; will-change:transform; }
+.aurora i:nth-child(1){ width:46vmax; height:46vmax; left:-12vmax; top:-14vmax; background:radial-gradient(circle,#FFB4A8,transparent 68%); animation:drift1 26s ease-in-out infinite alternate; }
+.aurora i:nth-child(2){ width:42vmax; height:42vmax; right:-14vmax; top:18vh; background:radial-gradient(circle,#BFD0F2,transparent 68%); animation:drift2 32s ease-in-out infinite alternate; }
+.aurora i:nth-child(3){ width:38vmax; height:38vmax; left:22vw; bottom:-20vmax; background:radial-gradient(circle,#FFE2A8,transparent 68%); animation:drift1 38s ease-in-out infinite alternate-reverse; }
+@keyframes drift1{ to{ transform:translate3d(8vmax,6vmax,0) scale(1.08); } }
+@keyframes drift2{ to{ transform:translate3d(-7vmax,-5vmax,0) scale(1.1); } }
+.grid-backdrop{ opacity:.55; }
+
+/* Soft glass surfaces: rounder corners, layered shadows, hairline highlight */
+.service-card, .work-card, .about-story, .step, .contact-form, .hero-review{
+  border-radius:var(--r-xl);
+  background:var(--glass-card);
+  border:1px solid var(--glass-edge);
+  box-shadow:var(--shadow-soft);
+  -webkit-backdrop-filter:blur(14px) saturate(150%);
+  backdrop-filter:blur(14px) saturate(150%);
+}
+.service-card, .work-card{
+  overflow:hidden;
+  transition:transform .6s var(--ease-soft), box-shadow .6s var(--ease-soft);
+}
+.service-card:hover, .work-card:hover{ transform:translateY(-6px); box-shadow:var(--shadow-soft-hover); }
+.service-photo img{ transition:transform .9s var(--ease-soft); }
+.service-card:hover .service-photo img{ transform:scale(1.05); }
+.about-panel{ border-radius:var(--r-xl); }
+
+/* Header: lighter and more transparent */
+header.topbar{ background:rgba(250,243,227,.55); }
+
+/* Buttons: softer lift */
+.connect-btn, .btn-primary, .btn-secondary{ transition:transform .4s var(--ease-soft), box-shadow .4s var(--ease-soft), background-color .3s ease; }
+
+/* Scroll reveal (Reveal component). Only hidden when JS is running. */
+.js .rv{
+  opacity:0; transform:translateY(26px); filter:blur(6px);
+  transition:opacity 1s var(--ease-soft), transform 1s var(--ease-soft), filter 1s var(--ease-soft);
+  transition-delay:calc(var(--i,0) * 90ms);
+}
+.js .rv.rv-in{ opacity:1; transform:none; filter:none; }
+
+@media (prefers-reduced-motion: reduce){
+  .aurora i{ animation:none; }
+  .js .rv{ opacity:1; transform:none; filter:none; transition:none; }
+}
+@media (max-width:720px){
+  .aurora i{ filter:blur(60px); opacity:.4; }
+  .service-card, .work-card, .about-story, .step, .contact-form, .hero-review{ -webkit-backdrop-filter:none; backdrop-filter:none; }
+}

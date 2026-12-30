@@ -1,0 +1,111 @@
+/* =====================================================
+   ABOUT: liquid glass cards over the logo, drawn as a clear glass tube.
+   The logo gives the glass something to blur and tint. It stays still, so the
+   live blur is not redrawn by an animation behind it.
+   ===================================================== */
+.about{
+  --lg-fill:linear-gradient(135deg, rgba(255,255,255,.72), rgba(255,255,255,.52) 50%, rgba(255,255,255,.64));
+  --lg-body:#2F3C53;
+  --lg-rim:linear-gradient(135deg, #fff 0%, rgba(255,255,255,.35) 30%, rgba(120,150,214,.28) 55%, rgba(255,255,255,.5) 78%, #fff 100%);
+  --lg-sheen:rgba(255,255,255,.75);
+  --lg-shadow:
+    inset 0 2px 3px rgba(255,255,255,.9),
+    inset 0 0 26px rgba(255,255,255,.5),
+    inset 0 -14px 26px -14px rgba(74,111,165,.32),
+    0 2px 6px rgba(44,66,104,.06), 0 22px 50px rgba(44,66,104,.16);
+}
+html[data-theme="dark"] .about{
+  --lg-fill:linear-gradient(135deg, rgba(40,50,74,.56), rgba(12,16,26,.60) 50%, rgba(26,33,51,.56));
+  --lg-body:#E0E7F2;
+  --lg-rim:linear-gradient(135deg, rgba(255,255,255,.75) 0%, rgba(255,255,255,.16) 28%, rgba(255,255,255,.05) 55%, rgba(163,192,236,.22) 78%, rgba(255,255,255,.5) 100%);
+  --lg-sheen:rgba(163,192,236,.20);
+  --lg-shadow:
+    inset 0 2px 3px rgba(255,255,255,.16),
+    inset 0 0 28px rgba(163,192,236,.09),
+    inset 0 -14px 26px -14px rgba(163,192,236,.22),
+    0 2px 6px rgba(0,0,0,.3), 0 24px 54px rgba(0,0,0,.45);
+}
+
+/* ---- Logo ---- */
+.about{ isolation:isolate; }
+.about-logo{
+  position:absolute; z-index:-1; inset:-4px 0 -36px; pointer-events:none;
+  /* Softer behind the heading, so the text stays easy to read */
+  --quiet:radial-gradient(ellipse 430px 210px at 50% 215px, rgba(0,0,0,.38) 55%, #000 100%);
+  -webkit-mask-image:var(--quiet); mask-image:var(--quiet);
+}
+.about .about-head .sub{ color:var(--lg-body); }
+.about-logo img{ display:block; width:100%; height:100%; object-fit:contain; }
+.about-logo .is-dark, html[data-theme="dark"] .about-logo .is-light{ display:none; }
+html[data-theme="dark"] .about-logo .is-dark{ display:block; }
+
+/* ---- Glass ---- */
+.about .lg{
+  position:relative; isolation:isolate; overflow:hidden;
+  background:var(--lg-fill); border:0; box-shadow:var(--lg-shadow);
+  -webkit-backdrop-filter:blur(4px) saturate(190%); backdrop-filter:blur(4px) saturate(190%);
+}
+/* Bright rim that catches light at two opposite corners */
+.about .lg::after{
+  content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
+  border-radius:inherit; padding:1.5px; background:var(--lg-rim);
+  -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+          mask:linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+/* Light that follows the mouse */
+.about .lg::before{
+  content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+  border-radius:inherit; opacity:0; transition:opacity .5s ease;
+  background:radial-gradient(340px circle at var(--mx, 50%) var(--my, 0px), var(--lg-sheen), transparent 70%);
+  -webkit-mask-image:none; mask-image:none;
+}
+.about .lg:hover::before{ opacity:1; }
+.about .lg:not(.rv){ transition:transform .6s var(--ease-soft); }
+.about .step.lg:not(.rv):hover{ transform:translateY(-6px); }
+
+/* ---- Content on the glass ---- */
+.about .lg :is(p, .stat span){ color:var(--lg-body); }
+.about .stat{ border-bottom-color:rgba(74,111,165,.22); }
+html[data-theme="dark"] .about .stat{ border-bottom-color:rgba(255,255,255,.14); }
+.about .stat:last-child{ border-bottom:0; }
+
+/* Text sizes: larger than the rest of the site, as this text sits on patterned glass */
+.about .about-head .sub{ max-width:740px; font-size:clamp(17px, 1.4vw, 20px); line-height:1.6; }
+.about .about-story h3{ font-size:clamp(25px, 2.3vw, 33px); }
+.about .about-story p{ max-width:none; font-size:clamp(17px, 1.35vw, 19.5px); line-height:1.65; }
+.about .stat span{ font-size:clamp(17px, 1.35vw, 19.5px); }
+.about .step h4{ font-size:clamp(22px, 1.8vw, 26px); }
+.about .step p{ font-size:clamp(16.5px, 1.25vw, 18px); line-height:1.55; }
+.about .step-num{ width:46px; height:46px; font-size:17px; }
+.about :is(.panel-status, .panel-note){ font-size:16px; }
+.about .eyebrow{ font-size:14px; }
+
+/* Small glass beads: badge, status pill, step numbers */
+.about :is(.eyebrow, .panel-status, .step-num){
+  background:linear-gradient(180deg, rgba(255,255,255,.82), rgba(255,255,255,.42));
+  border:1px solid rgba(255,255,255,.85);
+  box-shadow:inset 0 1.5px 1px #fff, inset 0 -5px 9px -4px rgba(74,111,165,.32), 0 6px 16px rgba(44,66,104,.12);
+}
+html[data-theme="dark"] .about :is(.eyebrow, .panel-status, .step-num){
+  background:linear-gradient(180deg, rgba(255,255,255,.17), rgba(255,255,255,.05));
+  border-color:rgba(255,255,255,.2);
+  box-shadow:inset 0 1.5px 1px rgba(255,255,255,.3), inset 0 -5px 9px -4px rgba(163,192,236,.32), 0 6px 16px rgba(0,0,0,.3);
+}
+
+html[data-theme="dark"] .about :is(.eyebrow, .panel-status){ color:#D6E3FA; }
+
+@media (max-width:720px){
+  .about .lg{ -webkit-backdrop-filter:blur(3px) saturate(180%); backdrop-filter:blur(3px) saturate(180%); }
+}
+/* Room for the logo, which is taller than the cards */
+@media (min-width:981px){ .about{ padding-bottom:max(170px, 14vh); } }
+/* Stacked layout: far taller than the logo, so the logo stays centred on screen as the cards pass */
+@media (max-width:980px){
+  .about-logo{ inset:12px 0; }
+  .about-logo img{ position:sticky; top:calc(50svh - 50vw + var(--header-h) / 2); height:auto; aspect-ratio:298 / 302; }
+}
+/* People who ask for less transparency get solid cards */
+@media (prefers-reduced-transparency:reduce){
+  .about .lg{ background:var(--surface); -webkit-backdrop-filter:none; backdrop-filter:none; }
+}

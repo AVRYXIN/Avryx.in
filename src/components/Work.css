@@ -1,0 +1,193 @@
+/* =====================================================
+   WORK CARDS: rich dark cards in an endless row you scroll yourself.
+   Four show at a time: two in full, with one fading out on each side.
+   They keep their own colours in both light and dark mode.
+   ===================================================== */
+.work-carousel{
+  --show:2; /* cards shown in full; WorkRail.jsx reads this too */
+  --gap:clamp(24px, 3.9vw, 56px);
+  --card:min(360px, calc((100vw - 3 * var(--gap)) / 3.2));
+  /* Never wider than four cards, so a fifth can't peek in on big screens */
+  position:relative; margin-inline:auto;
+  max-width:calc(var(--card) * (var(--show) + 2) + var(--gap) * (var(--show) + 1));
+}
+.work-rail{
+  /* Distance from the edge to the first full card, and where the side cards fade */
+  --inset:calc(50% - (var(--card) * var(--show) + var(--gap) * (var(--show) - 1)) / 2);
+  --solid:calc(var(--inset) - var(--gap) - var(--card) * .3);
+  --clear:max(0px, calc(var(--inset) - var(--gap) - var(--card) * .95));
+  --fade:linear-gradient(90deg, transparent var(--clear), var(--mask) var(--solid), var(--mask) calc(100% - var(--solid)), transparent calc(100% - var(--clear)));
+  position:relative; overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:contain;
+  scroll-padding-inline:var(--inset);
+  scrollbar-width:none; cursor:grab;
+  -webkit-mask-image:var(--fade); mask-image:var(--fade);
+}
+.work-rail::-webkit-scrollbar{ display:none; }
+.work-rail.is-dragging{ cursor:grabbing; user-select:none; -webkit-user-select:none; }
+.work-track{
+  display:flex; width:max-content; gap:var(--gap);
+  padding-block:48px; /* room for the glow */
+}
+
+/* Arrows sit over the faded side cards */
+.work-arrow{
+  position:absolute; top:50%; z-index:2; translate:0 -50%;
+  display:grid; place-items:center; width:48px; height:48px; padding:0; border-radius:50%;
+  cursor:pointer; /* look: buttons.css */
+}
+.work-arrow.is-prev{ left:24px; }
+.work-arrow.is-next{ right:24px; }
+
+/* ---- Card ---- */
+.wk-card{
+  --glow:rgba(84,72,200,.20);
+  position:relative; isolation:isolate; overflow:hidden; flex:0 0 auto;
+  display:flex; flex-direction:column;
+  width:var(--card); height:clamp(415px, calc(100svh - 420px), 535px);
+  border-radius:20px; color:#fff; text-decoration:none;
+  box-shadow:0 0 44px var(--glow);
+  transition:transform .4s var(--ease-soft);
+}
+.wk-card::after{ /* hairline rim, above the artwork */
+  content:""; position:absolute; inset:0; z-index:3; pointer-events:none;
+  border-radius:inherit; border:1px solid rgba(255,255,255,.13);
+}
+.wk-card:hover{ transform:translateY(-6px); }
+.wk-card:focus-visible{ outline:2px solid var(--accent); outline-offset:4px; }
+
+.wk-site{ background:linear-gradient(180deg,#24214D 0%,#1A1838 40%,#12122A 72%,#17103A 100%); }
+.wk-app{
+  --glow:rgba(30,150,70,.24);
+  background:
+    radial-gradient(ellipse 34% 42% at 52% 30%, rgba(28,140,66,.85), transparent 100%),
+    linear-gradient(180deg,#123A1E 0%,#12351D 45%,#3B5B45 100%);
+}
+.wk-ads{
+  --glow:rgba(50,100,190,.20);
+  background:
+    radial-gradient(ellipse 62% 44% at 50% 32%, #27498C, transparent 100%),
+    linear-gradient(180deg,#1D2C52 0%,#1A2B4E 55%,#0F1828 100%);
+}
+.wk-flow{
+  --glow:rgba(90,50,190,.22);
+  background:
+    radial-gradient(ellipse 48% 36% at 52% 58%, rgba(140,28,96,.62), transparent 100%),
+    radial-gradient(ellipse 60% 40% at 100% 100%, rgba(84,18,60,.8), transparent 100%),
+    linear-gradient(180deg,#1C1D56 0%,#20267A 34%,#15133F 100%);
+}
+
+/* Chat automation */
+.wk-chat{
+  --glow:rgba(92,99,201,.28); --tint:#FFDD4A;
+  background:radial-gradient(ellipse 70% 46% at 50% 66%, #7C83DE, transparent 100%), linear-gradient(180deg,#2B2F6E 0%,#3D4293 42%,#5A61BE 100%);
+}
+.wk-robot{ position:absolute; inset:0; width:100%; height:100%; }
+
+/* Picture cards: the picture fills the card, darkened at the top so the text stays readable */
+.wk-tower{ --glow:rgba(190,140,80,.24); --tint:#E3BC82; --shade:18,20,34; background:#3A3E55; }
+.wk-game{ --glow:rgba(30,150,205,.28); --tint:#8CF5E4; --shade:9,32,66; background:#17638F; }
+.wk-test{ --glow:rgba(18,140,125,.26); --tint:#6FF0CF; --shade:6,44,44; background:#0B3A38; }
+:is(.wk-game, .wk-test) .wk-bg{ object-position:50% 0; } /* keeps the screens just below the text */
+.wk-bg{ position:absolute; inset:0; z-index:-2; width:100%; height:100%; object-fit:cover; object-position:50% 100%; transition:transform .9s var(--ease-soft); }
+:is(.wk-tower, .wk-game, .wk-test)::before{
+  content:""; position:absolute; inset:0; z-index:-1;
+  background:linear-gradient(180deg, rgba(var(--shade),.95) 0%, rgba(var(--shade),.86) 30%, rgba(var(--shade),.3) 47%, transparent 60%);
+}
+:is(.wk-game, .wk-test)::before{ background:linear-gradient(180deg, rgba(var(--shade),.92) 0, rgba(var(--shade),.8) 140px, rgba(var(--shade),.12) 205px, transparent 240px); }
+.wk-card:hover .wk-bg{ transform:scale(1.04); }
+
+.wk-top{ display:flex; align-items:center; gap:14px; padding:24px 23px 0 26px; }
+.wk-icon{
+  display:grid; place-items:center; flex:0 0 auto; width:48px; height:48px; border-radius:12px;
+  background:linear-gradient(180deg,#34353C,#1D1E24); border:1px solid rgba(255,255,255,.28);
+  box-shadow:0 0 0 4px rgba(0,0,0,.14), 0 4px 12px rgba(0,0,0,.3);
+  color:var(--tint, #B9BEFF);
+}
+.wk-app{ --tint:#3FE07F; }
+.wk-ads{ --tint:#7FB0FF; }
+.wk-flow{ --tint:#FF7C97; }
+.wk-name{ min-width:0; font-size:18px; font-weight:500; line-height:1.3; }
+.wk-go{
+  display:grid; place-items:center; flex:0 0 auto; width:38px; height:38px; margin-left:auto; border-radius:9px;
+  background:rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.18);
+  transition:background-color .3s ease;
+}
+.wk-go svg{ transition:transform .3s var(--ease-soft); }
+.wk-card:hover .wk-go{ background:rgba(255,255,255,.2); }
+.wk-card:hover .wk-go svg{ transform:translateX(2px); }
+.wk-text{
+  margin:24px 24px 0; padding-bottom:24px; min-height:77px;
+  border-bottom:1px solid rgba(255,255,255,.09);
+  font-size:16px; font-weight:500; line-height:26px;
+  text-wrap:balance; /* no single word left on the second line */
+}
+
+/* ---- Artwork ---- */
+.wk-art{ position:relative; flex:1 1 0; min-height:0; overflow:hidden; }
+.wk-art > img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.wk-line{ position:absolute; inset:0; width:100%; height:100%; fill:none; stroke-width:2; stroke-linecap:round; }
+
+/* Website */
+.wk-globe{
+  stroke:#C9CDF4; filter:drop-shadow(0 0 5px rgba(170,178,255,.6));
+  -webkit-mask-image:linear-gradient(180deg,#000 20%,transparent 78%); mask-image:linear-gradient(180deg,#000 20%,transparent 78%);
+}
+.wk-stars{
+  position:absolute; inset:0;
+  background:
+    radial-gradient(circle at 5% 5%, #fff 0 1px, transparent 1.5px),
+    radial-gradient(circle at 27% 7%, #fff 0 1px, transparent 1.5px),
+    radial-gradient(circle at 86% 9%, #fff 0 1px, transparent 1.5px),
+    radial-gradient(circle at 3% 24%, #fff 0 1px, transparent 1.5px),
+    radial-gradient(circle at 40% 20%, #fff 0 1px, transparent 1.5px),
+    radial-gradient(circle at 72% 27%, #fff 0 1px, transparent 1.5px),
+    radial-gradient(circle at 47% 41%, #fff 0 1px, transparent 1.5px),
+    radial-gradient(circle at 95% 52%, #fff 0 1px, transparent 1.5px);
+  opacity:.5;
+}
+.wk-stages{ position:absolute; left:28px; right:28px; bottom:28px; display:flex; justify-content:space-between; }
+.wk-stages svg{ width:52px; height:52px; overflow:visible; fill:none; stroke:#fff; stroke-width:5; filter:drop-shadow(0 0 7px rgba(255,255,255,.55)); }
+.wk-stages .is-half{ stroke:#F6D77C; filter:drop-shadow(0 0 9px rgba(246,190,70,.75)); }
+.wk-stages .is-half path{ fill:#F6D77C; stroke:none; }
+.wk-stages .is-done{ filter:drop-shadow(0 0 9px rgba(110,130,255,.8)); }
+.wk-stages .is-done circle{ fill:#8A9DFF; stroke:none; }
+.wk-stages .is-done path{ stroke-linecap:round; stroke-linejoin:round; }
+
+/* App */
+.wk-screen{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:28px; padding:28px 0 32px; }
+.wk-cover{ flex:0 1 206px; min-height:0; width:212px; border-radius:4px; box-shadow:0 18px 50px rgba(0,0,0,.45); }
+.wk-tabs{ display:flex; align-items:center; gap:30px; flex:0 0 auto; }
+.wk-tabs span{ display:grid; place-items:center; width:44px; height:44px; border-radius:50%; background:#fff; color:#12351D; }
+
+/* Ads */
+.wk-words{
+  position:absolute; inset:0; padding:12px 0 12px 30px;
+  display:flex; flex-direction:column; justify-content:space-evenly;
+}
+.wk-words p{ display:flex; gap:12px; white-space:nowrap; font-size:23px; line-height:1.3; font-weight:500; color:rgba(255,255,255,.26); }
+.wk-words .is-bright{ color:rgba(255,255,255,.74); }
+
+/* Automation */
+.wk-pipe{ filter:drop-shadow(0 0 8px rgba(255,60,110,.4)); }
+.wk-menu{
+  position:absolute; right:0; bottom:0; width:58%; margin:0; padding:14px 18px 8px; list-style:none;
+  background:rgba(32,14,44,.94); border:1px solid rgba(255,255,255,.2); border-width:1px 0 0 1px; border-top-left-radius:14px;
+  font-size:15px; line-height:34px; color:rgba(255,255,255,.55);
+}
+.wk-menu li:nth-child(2){ color:#fff; }
+
+/* Tablets and phones: one full card, with a fading neighbour on each side */
+@media (max-width:980px){
+  .work-carousel{ --show:1; --card:min(74vw,340px); --gap:24px; }
+  .work-rail{ --solid:calc(var(--inset) - var(--gap)); --clear:0px; }
+  .work-track{ padding-block:36px; }
+}
+/* Touch screens swipe instead */
+@media (hover:none) and (pointer:coarse){ .work-arrow{ display:none; } }
+/* Very small phones: keep the title and arrow inside the card */
+@media (max-width:360px){
+  .wk-top{ gap:10px; padding:20px 16px 0 18px; }
+  .wk-icon{ width:42px; height:42px; }
+  .wk-name{ font-size:16px; }
+  .wk-text{ margin-inline:18px; }
+}

@@ -1,0 +1,178 @@
+/* Old laptop intro (from commit bcf72f2), self-contained. Only loaded if LegacyIntro.jsx is used. */
+.intro{
+  --cream-50:#FDF9F0; --cream-100:#F6EDD8; --cream-200:#EFE4CB; --cream-300:#DFD1B0;
+  --navy:#1B2A4A; --navy-900:#111C33; --navy-soft:#4A5570; --coral-700:#C4382B;
+  --glass:rgba(255,251,240,.55); --glass-edge:rgba(255,255,255,.7);
+  --metal-100:#E8EAED; --metal-200:#D4D6DA; --metal-300:#C9CCD1; --metal-400:#C6C9CE; --metal-500:#A3A6ac; --metal-600:#9FA3A9; --metal-700:#8E9196; --black:#0A0A0B; --black-pure:#000;
+}
+/* Returning visitors skip the intro without a flash */
+.intro-seen .intro{ display:none; }
+.intro{
+  position:fixed;
+  inset:0;
+  z-index:50;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  perspective:1800px;
+  padding-top:45vh;
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 55%, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0) 70%),
+    linear-gradient(rgba(27,42,74,0.06) 1px, transparent 1px) 0 0 / 40px 40px,
+    linear-gradient(90deg, rgba(27,42,74,0.06) 1px, transparent 1px) 0 0 / 40px 40px,
+    linear-gradient(180deg, var(--cream-300) 0%, var(--cream-200) 60%, var(--cream-100) 100%);
+}
+
+  /* Vignette: darkens the edges so the eye goes to the laptop */
+.intro::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(27,42,74,0.22) 100%);
+  pointer-events:none;
+}
+
+/* Soft contact shadow under the laptop */
+.laptop::after{
+  content:"";
+  position:absolute;
+  left:50%; top:100%;
+  width:92%; height:40px;
+  margin-top:8px;
+  transform:translateX(-50%);
+  background: radial-gradient(ellipse at center, rgba(17,28,51,0.38), transparent 70%);
+  filter: blur(6px);
+  z-index:-1;
+}
+
+  .laptop{
+    position:relative;
+    width: min(80vw, 800px, 90vh);
+    transform-style:preserve-3d;
+  }
+
+/* Base: silver aluminium with the thumb-notch lip */
+.laptop-base{
+  width:100%;
+  height:16px;
+  background: linear-gradient(180deg, var(--metal-100) 0%, var(--metal-400) 55%, var(--metal-600) 100%);
+  border-radius: 0 0 18px 18px / 0 0 12px 12px;
+  position:relative;
+  box-shadow: inset 0 1px 0 var(--cream-50), 0 18px 34px rgba(17,28,51,0.35);
+}
+.laptop-base::after{
+  content:"";
+  position:absolute;
+  left:50%; top:0;
+  transform:translateX(-50%);
+  width:16%; height:5px;
+  background: linear-gradient(180deg, var(--metal-500), var(--metal-200));
+  border-radius: 0 0 8px 8px;
+}
+
+/* Lid: thin black bezel with a silver edge */
+.laptop-lid{
+  position:absolute;
+  left:0; right:0; bottom:16px;
+  width:100%;
+  aspect-ratio: 16/10.4;
+  background:var(--black);
+  border: 2px solid var(--metal-300);
+  border-radius: 18px 18px 2px 2px;
+  transform-origin: 50% 100%;
+  transform: rotateX(90deg);
+  box-shadow: 0 0 0 1px var(--metal-700), 0 30px 60px rgba(17,28,51,0.4);
+  animation: open-lid 2.4s cubic-bezier(.6,.05,.28,1) .3s forwards;
+}
+
+/* Camera notch */
+.laptop-lid::before{
+  content:"";
+  position:absolute;
+  top:2.6%; left:50%;
+  transform:translateX(-50%);
+  width:11%; height:3.4%;
+  background:
+    radial-gradient(circle at 70% 50%, var(--navy-900) 0 18%, transparent 20%),
+    var(--black);
+  border-radius: 0 0 9px 9px;
+  z-index:3;
+}
+
+/* Screen: thin bezels, small rounded corners */
+.laptop-screen{
+  position:absolute;
+  inset: 2.6% 2.4% 4.2% 2.4%;
+  border-radius:5px;
+  background:var(--black-pure);
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+  .laptop-screen::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image:
+      linear-gradient(rgba(27,42,74,0.35) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(27,42,74,0.35) 1px, transparent 1px);
+    background-size: 20px 20px;
+    opacity:0;
+    animation: screen-grid 1.4s ease 1.6s forwards;
+  }
+  .screen-glow{
+    width:180px; height:180px;
+    opacity:0;
+    animation: glow-in 1.4s ease 2.2s forwards;
+  }
+    .screen-glow img{ width:100%; height:100%; object-fit:contain; filter: drop-shadow(0 0 4px rgba(74,120,190,0.5)) drop-shadow(0 0 10px rgba(27,42,74,0.35)); }
+
+  @keyframes open-lid{
+    0%{ transform: rotateX(90deg); }
+    100%{ transform: rotateX(0deg); }
+  }
+  @keyframes screen-grid{
+    0%{ opacity:0; }
+    100%{ opacity:1; }
+  }
+  @keyframes glow-in{
+    0%{ opacity:0; transform:scale(0.6); }
+    60%{ opacity:1; }
+    100%{ opacity:1; transform:scale(1); }
+  }
+
+  .intro-caption{
+    position:absolute;
+    bottom: 8%;
+    left:50%;
+    transform: translateX(-50%);
+    font-family:var(--font-label);
+    font-size:var(--text-xs);
+    letter-spacing:0.3em;
+    text-transform:uppercase;
+    color: var(--navy-soft);
+    opacity:0;
+    animation: caption-in .8s ease 2.6s forwards;
+  }
+  @keyframes caption-in{
+    from{ opacity:0; transform:translate(-50%, 6px); }
+    to{ opacity:1; transform:translate(-50%, 0); }
+  }
+
+  .intro.closing{
+    animation: intro-fade .6s ease forwards; pointer-events:none;
+  }
+  @keyframes intro-fade{
+    to{ opacity:0; visibility:hidden; }
+  }
+
+  /* Reduced motion: skip intro entirely */
+  @media (prefers-reduced-motion: reduce){
+    .intro{ display:none; }
+  }
+
+/* Intro skip */
+.intro-skip{ position:absolute; top:24px; right:24px; z-index:5; min-height:44px; padding:0 20px; border-radius:var(--r-pill);
+  background:var(--glass); border:1px solid var(--glass-edge); color:var(--navy); font:700 var(--text-sm) var(--font-body); cursor:pointer; }
+.intro-skip:hover{ color:var(--coral-700); }

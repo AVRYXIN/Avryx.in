@@ -1,49 +1,39 @@
 # Avryx (Next.js)
 
-Next.js 16 (App Router) version of the Avryx site, with smooth inertia scrolling (Lenis), soft glass surfaces, an aurora background, eased scroll reveals, and the MacBook-style intro.
+The Avryx website, on Next.js 16 (App Router).
 
 ## Run it
 
 Needs Node.js 20.9 or newer (`node -v`).
 
 ```bash
-# 1. Copy your images in (keep the same file names)
-cp -r ~/Desktop/Avryx/Images/* public/Images/
-
-# 2. Install and start
 npm install
-npm run dev          # http://localhost:3000
+npm run dev                    # http://localhost:3000
+npm run build && npm start     # production check
 ```
 
-Production check: `npm run build && npm start`.
+## Pages
 
-## Structure
-
-```
-src/
-  app/
-    layout.js      fonts, metadata, smooth scroll
-    page.js        page = sections in order
-    globals.css    your original styles (design tokens, layout)
-    soft.css       smooth/soft layer on top (aurora, glass, reveals)
-  components/      Intro, Header, Hero, Strip, Services, Work, About, Contact, Footer,
-                   Reveal (scroll reveal), SmoothScroll (Lenis), Counter
-  lib/
-    content.js     all text: services, work, steps, stats, reviews
-    config.js      Formspree endpoint + contact email
-public/Images/     logo.png, Logo.JPG, Web.jpg, App.jpg, AI.png, Meta.png, Editing.jpg,
-                   Marketing.png, Outbound.png, Leads.png, photography.png
-```
+| Address | File |
+|---|---|
+| `/` | `src/app/page.js` (sections are in `src/components/`) |
+| `/automations` | `src/app/automations/page.js` |
+| `/testing` | `src/app/testing/page.js` |
+| `/book` | `src/app/book/page.js`, form in `src/components/Booking.jsx` |
 
 ## Common edits
 
-- Change text or add a service/work card: `src/lib/content.js`
-- Change colours, spacing, fonts: tokens at the top of `src/app/globals.css`
-- Softness/animation tweaks: `src/app/soft.css`
-- Contact form: `src/components/Contact.jsx`; endpoint in `src/lib/config.js`
-  (or set `NEXT_PUBLIC_FORMSPREE_ENDPOINT` in `.env.local`)
+- Services, work cards, steps, stats: `src/lib/content.js`
+- Meeting days, hours and holidays: `src/lib/booking.js`
+- Site address, form endpoint, contact email: `src/lib/config.js` (or `.env.local`, see `.env.example`)
+- Button look: `src/app/buttons.css`. Dark mode: `src/app/theme.css`. Colours and sizes: top of `src/app/globals.css`
+- Glass logo behind About: re-render with `scripts/render-logo-glass.py`
+- Link preview picture: `src/app/opengraph-image.png`
+
+Pictures are cached for a day. When you replace one, give it a new file name so visitors see it straight away.
 
 ## Deploy
 
-Push to GitHub, import the repo on vercel.com (framework: Next.js, no settings needed).
-After deploying, add the live domain to the allowed domains of your Formspree form.
+1. Push to GitHub and import the repo on vercel.com (framework: Next.js, no settings needed).
+2. Add your domain. If it is not `https://avryx.in`, set `NEXT_PUBLIC_SITE_URL` to it and redeploy.
+3. In Formspree, add the domain to the form's allowed domains, then send one test from Contact and one from `/book`.

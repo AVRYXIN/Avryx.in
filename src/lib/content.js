@@ -28,34 +28,24 @@ export const SERVICES = [
   { title: 'App Development', img: 'App.jpg', text: 'Custom web and mobile apps that fit how your team actually works.' },
   { title: 'AI Automations', img: 'AI.png', text: 'We connect your tools and automate the busywork between them, end to end.' },
   { title: 'Meta Ads', img: 'Meta.png', text: 'Facebook and Instagram campaigns built, tested, and optimized for real return.' },
-  { title: 'Video Editing', img: 'Editing.jpg', text: 'Ad-ready, scroll-stopping edits for social, product, and brand content.' },
-  { title: 'Digital Marketing', img: 'Marketing.png', text: 'Strategy across search, social, and content to keep your pipeline full.' },
+  { title: 'Filming & Editing', img: 'Editing.jpg', text: 'Ad-ready, scroll-stopping edits for social, product, and brand content.' },
+  { title: 'Digital Marketing & SEO', img: 'Marketing.png', text: 'Strategy across search, social, and content to keep your pipeline full.' },
   { title: 'Outbound', img: 'Outbound.png', text: 'Targeted cold outreach across email and LinkedIn that books real meetings.' },
-  { title: 'Lead Generation', img: 'Leads.png', text: 'Steady, qualified leads sourced and delivered straight into your pipeline.' },
-  { title: 'Product Photography', img: 'photography.png', text: 'Clean, on-brand product shots ready for your store, ads, and socials.' },
+  { title: 'AI Telecalling & Voice Agents', img: 'AI calling.png', text: 'AI voice agents that call, qualify and follow up with leads around the clock, so no enquiry goes cold.' },
+  // \u2060 (word joiner) stops the title breaking at the hyphens, e.g. never "Cross- / Platform"
+  { title: 'Multi-\u2060User Usability & Cross-\u2060Platform UI/UX Testing', img: 'Testing.png', text: 'Real users test your product across devices and platforms, so UI/UX issues are fixed before launch.' },
 ];
 
+// Work cards. art: 'site' | 'app' | 'ads' | 'flow' | 'tower' | 'game' | 'chat' | 'test' picks the icon, colours and drawing (src/components/Work.jsx).
+// text: keep to two short lines. tag: read out by screen readers.
+// img: optional, replaces the drawing, e.g. '/Images/work/my-project.jpg' (put files in public/Images/work/)
+// cover: optional, a tall picture that fills the whole card behind the text
+// url: optional, a live site (opens in a new tab) or a page here, e.g. '/automations'. Without it the card goes to the contact section
 export const WORK = [
-  {
-    name: 'Elysiann', tag: 'Web Development', initials: 'EL', role: 'Founder, Elysiann',
-    text: "Avryx built Elysiann's multimedia site — a fast portfolio front end with an enquiry flow that routes straight to the inbox.",
-    client: 'Bookings used to live in my DMs. Now they land sorted.', us: 'Loved building it with you.',
-  },
-  {
-    name: 'ClubOUT', tag: 'App Development', initials: 'CO', role: 'Co-founder, ClubOUT',
-    text: 'A hobby-based social app with communities, events and posts — designed, built and shipped end to end.',
-    client: 'We went from a Figma file to a live app in weeks.', us: 'Proud to ship this together.',
-  },
-  {
-    name: 'Retail Co.', tag: 'Meta Ads', initials: 'RC', role: 'Owner, Retail Co.',
-    text: 'Rebuilt the ad account from scratch — creative testing, clean tracking, and a reporting sheet that updates itself.',
-    client: 'First month we finally knew which ad was paying for itself.', us: 'Happy to keep scaling it.',
-  },
-  {
-    name: 'LeadFlow', tag: 'Automation', initials: 'LF', role: 'Head of Sales, LeadFlow',
-    text: 'Outbound, enrichment and CRM wired into one pipeline, so every reply lands in front of a human already qualified.',
-    client: 'My team stopped copy-pasting between five tabs.', us: 'That was the whole point.',
-  },
+  { name: 'Avryx Residences', tag: 'Web Development', art: 'tower', text: 'A luxury real estate website for 3BHK homes in Hyderabad.', cover: '/Images/work/residences.webp', url: 'https://3bhk.avryx.in/' },
+  { name: 'MindRyze', tag: 'App Development', art: 'game', text: 'A brain games app that learns you as you play.', cover: '/Images/work/mindryze.webp', url: 'https://mindryze.app/' },
+  { name: 'Automations', tag: 'WhatsApp and Instagram', art: 'chat', text: 'WhatsApp and Instagram replies on autopilot for creators.', url: '/automations' },
+  { name: 'App Testing', tag: 'Usability and UI/UX testing', art: 'test', text: 'MindRyze, tested by real people on over 40 screens.', cover: '/Images/work/testing.webp', url: '/testing' },
 ];
 
 export const STEPS = [
@@ -72,5 +62,5 @@ export const STATS = [
 
 export const FORM_SERVICES = [
   'Web Development', 'App Development', 'AI Automations', 'Meta Ads', 'Video Editing',
-  'Digital Marketing', 'Outbound', 'Lead Generation', 'Product Photography', 'Not sure yet',
+  'Digital Marketing & SEO', 'Outbound', 'AI Telecalling & Voice Agents', 'Multi-User Usability & Cross-Platform UI/UX Testing', 'Not sure yet',
 ];

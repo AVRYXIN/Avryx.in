@@ -1,8 +1,12 @@
 'use client';
+import './LegacyIntro.css';
 import { useEffect, useRef, useState } from 'react';
 
+// OLD LOADER, kept for easy revert: use <LegacyIntro /> instead of <Loader /> in src/app/page.js.
 // MacBook-style opening animation. Plays once per browser session and can be skipped.
-export default function Intro() {
+const seenScript = `try{if(sessionStorage.getItem('avryx-intro')==='1')document.documentElement.classList.add('intro-seen')}catch(e){}`;
+
+export default function LegacyIntro() {
   const [closing, setClosing] = useState(false);
   const [gone, setGone] = useState(false);
   const skipRef = useRef(() => {});
@@ -20,8 +24,10 @@ export default function Intro() {
     }
 
     let removeT;
+    let finished = false; // <body> is always `revealed` now, so track this here
     const finish = () => {
-      if (body.classList.contains('revealed')) return;
+      if (finished) return;
+      finished = true;
       body.classList.add('revealed');
       try { sessionStorage.setItem('avryx-intro', '1'); } catch (e) {}
       setClosing(true);
@@ -42,6 +48,8 @@ export default function Intro() {
   if (gone) return null;
 
   return (
+    <>
+    <script dangerouslySetInnerHTML={{ __html: seenScript }} />
     <div className={`intro${closing ? ' closing' : ''}`} id="intro" onClick={() => skipRef.current()}>
       <button className="intro-skip" type="button">Skip</button>
       <div className="laptop">
@@ -54,5 +62,6 @@ export default function Intro() {
       </div>
       <div className="intro-caption">Booting Avryx</div>
     </div>
+    </>
   );
 }

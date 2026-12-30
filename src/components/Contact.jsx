@@ -1,7 +1,8 @@
 'use client';
 import { useState } from 'react';
 import Reveal from './Reveal';
-import { FORMSPREE_ENDPOINT, CONTACT_EMAIL } from '@/lib/config';
+import { CONTACT_EMAIL } from '@/lib/config';
+import { check, sendForm } from '@/lib/sendForm';
 import { FORM_SERVICES } from '@/lib/content';
 
 const Icon = ({ children }) => (
@@ -9,15 +10,6 @@ const Icon = ({ children }) => (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">{children}</svg>
   </span>
 );
-
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-
-function check(name, value) {
-  const v = (value || '').trim();
-  if (!v) return 'This field is required.';
-  if (name === 'email' && !EMAIL_RE.test(v)) return 'Enter a valid email address.';
-  return '';
-}
 
 export default function Contact() {
   const [errors, setErrors] = useState({});
@@ -50,18 +42,13 @@ export default function Contact() {
     setSending(true);
     setStatus({ type: 'pending', msg: 'Sending...' });
     try {
-      const res = await fetch(FORMSPREE_ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          name: data.name.trim(),
-          email: data.email.trim(),
-          service: data.service,
-          message: data.message.trim(),
-          _subject: `New project enquiry: ${data.service} (${data.name.trim()})`,
-        }),
+      await sendForm({
+        name: data.name.trim(),
+        email: data.email.trim(),
+        service: data.service,
+        message: data.message.trim(),
+        _subject: `New project enquiry: ${data.service} (${data.name.trim()})`,
       });
-      if (!res.ok) throw new Error('Request failed');
       setStatus({ type: 'ok', msg: 'Thanks! Your message is in. We’ll reply soon.' });
       form.reset();
       setErrors({});

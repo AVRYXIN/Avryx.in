@@ -1,0 +1,101 @@
+/* =====================================================
+   BUTTONS: import last. One look for every button: a glass pill with a bright rim
+   that turns darker at the rounded ends.
+   Light mode: clear glass, no grey or black in it. A chosen day or time is blue glass.
+   Dark mode: black glass, white text. The chosen item is grey glass.
+   ===================================================== */
+:root{
+  --btn-fill:linear-gradient(180deg, rgba(255,255,255,.34) 0%, rgba(255,255,255,.08) 42%, rgba(255,255,255,.16) 68%, rgba(255,255,255,.62) 100%);
+  --btn-ink:var(--text);
+  --btn-blur:blur(8px) saturate(150%);
+  --btn-shadow:
+    0 0 0 1px rgba(96,146,222,.42),          /* fine blue edge */
+    inset 0 0 0 2.75px rgba(120,166,235,.16),
+    inset 0 3px 6px rgba(255,255,255,.7),
+    0 8px 18px -4px rgba(96,146,222,.26);    /* pale blue glow, not a dark shadow */
+  --rim:linear-gradient(90deg, #A9C8F5 0, #CFE1FB 4px, #fff 12px, #fff calc(100% - 12px), #CFE1FB calc(100% - 4px), #A9C8F5 100%);
+  /* Current page */
+  --now-fill:linear-gradient(180deg, rgba(255,255,255,.85), rgba(255,255,255,.5) 50%, rgba(255,255,255,.95));
+  --now-ink:var(--text);
+  /* Chosen day or time */
+  --on-fill:linear-gradient(180deg, #2F62B0 0%, #3A6FBE 55%, #5A8FDA 100%);
+  --on-ink:#fff;
+}
+html[data-theme="dark"]{
+  --btn-fill:linear-gradient(180deg, #191C21 0%, #202528 25%, #2A2F32 52%, #363B3E 78%, #4A5255 100%);
+  --btn-ink:#F4FFFF;
+  --btn-blur:none;
+  --btn-shadow:
+    0 0 0 1px #00080C,                    /* black outline */
+    inset 0 0 0 2.75px rgba(0,8,12,.6),   /* fine dark line inside the rim */
+    5px 8px 12px -1px rgba(0,8,12,.26),   /* shadow falls down and to the right */
+    0 12px 14px -7px rgba(0,8,12,.42);
+  --rim:linear-gradient(90deg, #0A1519 0, #445256 2.5px, #A9B9BD 6px, #EBFCFF 11px, #EBFCFF calc(100% - 11px), #A9B9BD calc(100% - 6px), #445256 calc(100% - 2.5px), #0A1519 100%);
+  --on-fill:linear-gradient(180deg, #3F4D51 0%, #4A595C 13%, #5F6E73 30%, #6D7C81 58%, #7B8A8F 78%, #8F9CA1 91%, #A0B3B7 100%);
+  --on-ink:#000508;
+  --now-fill:var(--on-fill); --now-ink:var(--on-ink);
+}
+
+/* ---- The glass ---- */
+:is(.connect-btn, .btn-primary, .btn-secondary, .nav-toggle, .theme-toggle, .work-arrow, nav.liquid-nav,
+    .cal-top button, .cal-days button:not(:disabled), .time-list button),
+nav.liquid-nav .nav-pill{
+  border:0; color:var(--btn-ink); background:var(--btn-fill);
+  -webkit-backdrop-filter:var(--btn-blur); backdrop-filter:var(--btn-blur);
+  box-shadow:var(--btn-shadow);
+}
+:is(.connect-btn, .btn-primary, .btn-secondary){ font-weight:500; letter-spacing:.015em; }
+:is(.nav-toggle, .theme-toggle, .cal-top button, .cal-days button, .time-list button){ position:relative; }
+
+/* Dozens of these sit on a plain panel, so skip the background blur: nothing to see, work saved */
+:is(.cal-days, .time-list) button:not(:disabled){ -webkit-backdrop-filter:none; backdrop-filter:none; }
+
+/* ---- White rim ---- */
+:is(.connect-btn, .btn-primary, .btn-secondary, .nav-toggle, .theme-toggle, .work-arrow, nav.liquid-nav,
+    .cal-top button, .cal-days button:not(:disabled), .time-list button)::after,
+nav.liquid-nav .nav-pill::after{
+  content:""; position:absolute; inset:0; width:auto; height:auto; margin:0; transform:none; pointer-events:none;
+  border-radius:inherit; padding:2px; background:var(--rim);
+  -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+          mask:linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+:is(.connect-btn, .btn-primary, .btn-secondary, nav.liquid-nav a)::before{ content:none; }
+
+/* ---- Hover, press, off ---- */
+:is(.connect-btn, .btn-primary, .btn-secondary, .nav-toggle, .theme-toggle, .work-arrow,
+    .cal-top button, .cal-days button, .time-list button){
+  transition:transform .4s var(--ease-soft), filter .25s ease;
+}
+:is(.connect-btn, .btn-primary, .btn-secondary, .nav-toggle, .theme-toggle, .work-arrow,
+    .cal-top button, .cal-days button, .time-list button):hover:not(:disabled){ filter:brightness(1.14); }
+:is(.connect-btn, .btn-primary, .btn-secondary, .nav-toggle, .theme-toggle, .work-arrow,
+    .cal-top button, .cal-days button, .time-list button):active:not(:disabled){ transform:scale(.97); }
+:is(.connect-btn, .btn-primary, .btn-secondary, .cal-top button):disabled{ opacity:.5; cursor:default; }
+
+/* ---- Nav bar: one long pill, with the current page as a button that slides inside it ---- */
+nav.liquid-nav{ position:relative; }
+nav.liquid-nav a{ z-index:1; color:var(--btn-ink); transition:color .35s ease, background-color .25s ease; }
+nav.liquid-nav a.active{ color:var(--now-ink); }
+nav.liquid-nav a.active::after{ content:none; }
+nav.liquid-nav a:hover:not(.active){ color:var(--btn-ink); background:rgba(255,255,255,.4); }
+html[data-theme="dark"] nav.liquid-nav a:hover:not(.active){ background:rgba(255,255,255,.1); }
+/* One pill for the whole bar: Header.jsx moves it to the current link and it slides there */
+nav.liquid-nav .nav-pill{
+  --btn-fill:var(--now-fill);
+  position:absolute; left:0; top:0; z-index:0; width:0; border-radius:var(--r-pill); pointer-events:none;
+  transition:transform .6s var(--ease-soft), width .6s var(--ease-soft), height .6s var(--ease-soft);
+}
+.nav-toggle span{ background:currentColor; }
+
+/* The Work arrows float over dark cards, so their clear glass is frosted white */
+html:not([data-theme="dark"]) .work-arrow{ --btn-fill:linear-gradient(180deg, rgba(255,255,255,.86), rgba(255,255,255,.68) 50%, rgba(255,255,255,.9)); }
+
+/* ---- Chosen day and time ---- */
+:is(.cal-days, .time-list) button[aria-pressed="true"]{ --btn-fill:var(--on-fill); --btn-ink:var(--on-ink); }
+
+/* Phones: the menu opens over the page text, so its glass is nearly solid */
+@media (max-width:980px){
+  nav.liquid-nav{ position:absolute; --btn-fill:linear-gradient(180deg, #F3F8FF, #FFFFFF); }
+  html[data-theme="dark"] nav.liquid-nav{ --btn-fill:linear-gradient(180deg, #191C21, #2A2F32); }
+}

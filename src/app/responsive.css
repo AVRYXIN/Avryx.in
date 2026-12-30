@@ -1,0 +1,103 @@
+/* =====================================================
+   RESPONSIVE LAYER: import last.
+   Phones and tablets use the fluid tokens + breakpoints in globals.css.
+   This file fixes the in-between sizes and makes every section
+   fill one screen, so the next section only appears on scroll.
+   ===================================================== */
+
+/* ---- One section per screen ----
+   Each .screen (see page.js) is at least one viewport tall, minus the
+   sticky header, with its content centred vertically. Sections taller
+   than the screen (e.g. 9 service cards on a phone) just grow. */
+.screen{
+  min-height:calc(100vh - var(--header-h));
+  min-height:calc(100svh - var(--header-h));
+  display:flex; flex-direction:column; justify-content:center;
+  scroll-margin-top:var(--header-h);
+}
+.screen > *{ width:100%; flex-shrink:0; }
+/* Hero content is centred in the first screen (slightly above centre); the marquee strip sits near the bottom */
+.screen-hero > .hero{ flex:1 0 auto; justify-content:center; }
+.screen-last > .contact{ margin-block:auto; }
+
+/* Desktop: vertical gaps shrink on shorter screens so each section fits its
+   screen; component sizes are untouched. On tall screens min() keeps the originals. */
+@media (min-width:981px){
+  .hero{ padding-top:20px; padding-bottom:min(72px, 6vh); }
+  .hero .eyebrow{ margin-bottom:min(32px, 3vh); }
+  .taglines{ margin-top:clamp(28px, 5vh, 72px); }
+  .hero-cta{ margin-top:clamp(28px, 4.5vh, 64px); }
+  .hero-glow{ margin-top:min(64px, 4vh); }
+  .strip{ margin-top:min(64px, 4vh); }
+  .section-intro, .work, .about, .contact{ padding-top:min(var(--section-top), 6vh); }
+  .services-grid{ padding-top:min(56px, 4vh); padding-bottom:min(104px, 6vh); }
+  .work{ padding-bottom:min(112px, 6vh); }
+  .about{ padding-bottom:min(120px, 6vh); }
+  .about-grid{ margin-top:min(64px, 5vh); }
+  .contact{ padding-bottom:min(128px, 6vh); }
+}
+
+/* ---- Text: no orphan words on any width ---- */
+h1, h2, h3, h4, .taglines p.lead{ text-wrap:balance; }
+p, .bubble{ text-wrap:pretty; }
+
+/* ---- Hero badges between phone and wide desktop: tidy rows, no orphans ---- */
+@media (min-width:721px) and (max-width:1279px){
+  ul.hero-glow{
+    display:grid; justify-content:center;
+    grid-template-columns:repeat(3, 76px);
+    gap:var(--space-4) var(--space-5);
+  }
+  ul.hero-glow .glow-badge{ width:auto; }
+}
+@media (min-width:900px) and (max-width:1279px){
+  ul.hero-glow{ grid-template-columns:repeat(6, 76px); gap:var(--space-5); }
+}
+
+/* ---- Small laptops / landscape tablets (981-1200): keep the header on one line ---- */
+@media (min-width:981px) and (max-width:1200px){
+  nav.liquid-nav{ gap:4px; }
+  nav.liquid-nav a{ padding:12px 16px; }
+  .brand .brand-name{ display:none; }
+}
+
+/* ---- Short landscape screens (phones on their side) ---- */
+@media (max-height:520px) and (orientation:landscape){
+  .hero{ padding-top:40px; }
+  .hero-cta{ margin-top:var(--space-5); }
+}
+
+/* ---- Very small phones (<=360) ---- */
+@media (max-width:360px){
+  .brand .brand-name{ display:none; }
+  .taglines p.lead{ padding:16px 20px; }
+  .contact-shell{ padding:24px 16px; }
+  .contact-form{ padding:20px 16px; }
+  .about-story{ padding:28px 20px 32px; }
+}
+
+/* Wordmark + signal dot always stay on one line */
+.wordmark{ white-space:nowrap; }
+@media (max-width:420px){
+  .wordmark{ font-size:min(var(--text-wordmark), 13.5vw); }
+}
+
+/* Tablets (700-980): 9 services sit in a clean 3x3, steps in one row */
+@media (min-width:700px) and (max-width:980px){
+  .services-grid{ grid-template-columns:repeat(3, 1fr); gap:20px; }
+  .service-body{ padding:20px 20px 24px; }
+  .about-steps{ grid-template-columns:repeat(3, 1fr); gap:20px; }
+}
+/* Below 700 a single column reads better than a 2-col grid with an orphan */
+@media (max-width:699px){
+  .services-grid{ grid-template-columns:1fr; }
+}
+
+/* Tablets and phones: hero starts close to the nav too */
+@media (max-width:980px){
+  .hero{ padding-top:20px; }
+  .hero .eyebrow{ margin-bottom:20px; }
+}
+
+/* Floating icons near the screen edge (tilt + bob + glow) must never make the page scroll sideways */
+.hero{ overflow-x:clip; }

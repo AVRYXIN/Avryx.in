@@ -4,9 +4,9 @@
    ===================================================== */
 :root{
   --ease-soft:cubic-bezier(.22,1,.36,1);
-  --glass-card:rgba(255,251,240,.62);
-  --shadow-soft:0 1px 2px rgba(27,42,74,.04),0 10px 30px rgba(27,42,74,.07),0 30px 60px rgba(27,42,74,.06);
-  --shadow-soft-hover:0 2px 4px rgba(27,42,74,.05),0 18px 44px rgba(27,42,74,.12),0 40px 80px rgba(27,42,74,.10);
+  --glass-card:rgba(255,255,255,.8);
+  --shadow-soft:0 1px 2px rgba(44,66,104,.037),0 10px 30px rgba(44,66,104,.066),0 30px 60px rgba(44,66,104,.055);
+  --shadow-soft-hover:0 2px 4px rgba(44,66,104,.047),0 18px 44px rgba(44,66,104,.111),0 40px 80px rgba(44,66,104,.092);
 }
 
 /* Lenis owns the easing, so native smooth scrolling is off */
@@ -15,25 +15,20 @@ html.lenis, html.lenis body{ height:auto; }
 .lenis.lenis-smooth{ scroll-behavior:auto !important; }
 .lenis.lenis-stopped{ overflow:hidden; }
 
-::selection{ background:rgba(255,111,97,.28); color:var(--navy-900); }
-:focus-visible{ outline:3px solid rgba(255,111,97,.6); outline-offset:3px; }
-
-/* Returning visitors skip the intro without a flash */
-.intro-seen .intro{ display:none; }
-.intro-seen .page{ opacity:1; animation:none; }
+::selection{ background:rgba(44,66,104,.2); color:var(--text); }
+:focus-visible{ outline:3px solid var(--accent-deep); outline-offset:3px; }
 
 /* Aurora: slow, blurred colour fields behind the content */
 .aurora{ position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden; }
 .aurora i{ position:absolute; border-radius:50%; filter:blur(90px); opacity:.5; will-change:transform; }
-.aurora i:nth-child(1){ width:46vmax; height:46vmax; left:-12vmax; top:-14vmax; background:radial-gradient(circle,#FFB4A8,transparent 68%); animation:drift1 26s ease-in-out infinite alternate; }
-.aurora i:nth-child(2){ width:42vmax; height:42vmax; right:-14vmax; top:18vh; background:radial-gradient(circle,#BFD0F2,transparent 68%); animation:drift2 32s ease-in-out infinite alternate; }
-.aurora i:nth-child(3){ width:38vmax; height:38vmax; left:22vw; bottom:-20vmax; background:radial-gradient(circle,#FFE2A8,transparent 68%); animation:drift1 38s ease-in-out infinite alternate-reverse; }
+.aurora i:nth-child(1){ width:46vmax; height:46vmax; left:-12vmax; top:-14vmax; background:radial-gradient(circle,#A9C6F2,transparent 68%); animation:drift1 26s ease-in-out infinite alternate; }
+.aurora i:nth-child(2){ width:42vmax; height:42vmax; right:-14vmax; top:18vh; background:radial-gradient(circle,#C9C1F0,transparent 68%); animation:drift2 32s ease-in-out infinite alternate; }
+.aurora i:nth-child(3){ width:38vmax; height:38vmax; left:22vw; bottom:-20vmax; background:radial-gradient(circle,#AEDDE4,transparent 68%); animation:drift1 38s ease-in-out infinite alternate-reverse; }
 @keyframes drift1{ to{ transform:translate3d(8vmax,6vmax,0) scale(1.08); } }
 @keyframes drift2{ to{ transform:translate3d(-7vmax,-5vmax,0) scale(1.1); } }
-.grid-backdrop{ opacity:.55; }
 
 /* Soft glass surfaces: rounder corners, layered shadows, hairline highlight */
-.service-card, .work-card, .about-story, .step, .contact-form, .hero-review{
+.service-card, .about-story, .step, .contact-form, .hero-review{
   border-radius:var(--r-xl);
   background:var(--glass-card);
   border:1px solid var(--glass-edge);
@@ -41,17 +36,17 @@ html.lenis, html.lenis body{ height:auto; }
   -webkit-backdrop-filter:blur(14px) saturate(150%);
   backdrop-filter:blur(14px) saturate(150%);
 }
-.service-card, .work-card{
+.service-card{
   overflow:hidden;
   transition:transform .6s var(--ease-soft), box-shadow .6s var(--ease-soft);
 }
-.service-card:hover, .work-card:hover{ transform:translateY(-6px); box-shadow:var(--shadow-soft-hover); }
+.service-card:hover{ transform:translateY(-6px); box-shadow:var(--shadow-soft-hover); }
 .service-photo img{ transition:transform .9s var(--ease-soft); }
 .service-card:hover .service-photo img{ transform:scale(1.05); }
 .about-panel{ border-radius:var(--r-xl); }
 
 /* Header: lighter and more transparent */
-header.topbar{ background:rgba(250,243,227,.55); }
+header.topbar{ background:rgba(234,240,248,.55); }
 
 /* Buttons: softer lift */
 .connect-btn, .btn-primary, .btn-secondary{ transition:transform .4s var(--ease-soft), box-shadow .4s var(--ease-soft), background-color .3s ease; }
@@ -68,7 +63,9 @@ header.topbar{ background:rgba(250,243,227,.55); }
   .aurora i{ animation:none; }
   .js .rv{ opacity:1; transform:none; filter:none; transition:none; }
 }
+/* Phones and tablets: the glow holds still, so the glass over it is not re-blurred every frame */
+@media (max-width:980px){ .aurora i{ animation:none; } }
 @media (max-width:720px){
   .aurora i{ filter:blur(60px); opacity:.4; }
-  .service-card, .work-card, .about-story, .step, .contact-form, .hero-review{ -webkit-backdrop-filter:none; backdrop-filter:none; }
+  .service-card, .about-story, .step, .contact-form, .hero-review{ -webkit-backdrop-filter:none; backdrop-filter:none; }
 }

@@ -1,0 +1,34 @@
+/* Glass ribbon behind the first screen. Starts under the translucent header and
+   fades into the page at the bottom. */
+.hero-backdrop{
+  position:absolute; z-index:-1; pointer-events:none; overflow:hidden;
+  inset:calc(var(--header-h) * -1) 0 0;
+  background:var(--bg);
+  -webkit-mask-image:linear-gradient(#000 78%, transparent);
+          mask-image:linear-gradient(#000 78%, transparent);
+}
+/* The still and the video share one box so they line up exactly. The light files are
+   on white, the dark ones on black, so blending drops the ground out. */
+.hero-backdrop::before, .hero-backdrop video{
+  content:""; position:absolute; inset:0; width:100%; height:100%;
+  object-fit:cover; object-position:50% 50%;
+  background:url('/Images/hero/ribbon-light.webp') 50% 50% / cover no-repeat;
+  mix-blend-mode:multiply;
+}
+.hero-backdrop::before, .hero-backdrop video{ transition:opacity .8s ease-out; }
+.hero-backdrop video{ background:none; opacity:0; }
+/* Cross-fade: both are blended, so the still must go or it shows through as a double image */
+.hero-backdrop.is-playing video{ opacity:1; }
+.hero-backdrop.is-playing::before{ opacity:0; }
+/* Soft pool of page colour behind the text keeps it readable over the ribbon */
+.hero-backdrop::after{
+  content:""; position:absolute; inset:0;
+  background:radial-gradient(ellipse 48% 46% at 50% 42%, var(--hero-scrim) 0%, var(--hero-scrim) 52%, transparent 100%);
+}
+:root{ --hero-scrim:rgba(234,240,248,.8); }
+html[data-theme="dark"]{ --hero-scrim:rgba(7,9,13,.78); }
+html[data-theme="dark"] .hero-backdrop::before{ background-image:url('/Images/hero/ribbon-dark.webp'); }
+html[data-theme="dark"] .hero-backdrop::before, html[data-theme="dark"] .hero-backdrop video{ mix-blend-mode:screen; }
+@media (max-width:720px){
+  .hero-backdrop::after{ background:var(--hero-scrim); opacity:.75; }
+}

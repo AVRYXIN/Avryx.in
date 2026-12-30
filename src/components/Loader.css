@@ -1,0 +1,41 @@
+/* Homepage loader. Exit = 600ms: the logo settles for ~200ms, then the overlay fades. */
+.loader{
+  --ld-bg:#0B0C0E; --ld-ivory:#F1EADB; --ld-blue:#7F95B2;
+  position:fixed; inset:0; z-index:100;
+  display:grid; place-items:center;
+  background:var(--ld-bg); color:var(--ld-ivory);
+}
+.loader[hidden]{ display:none; }
+
+.ld-stack{ display:flex; flex-direction:column; align-items:center; gap:clamp(20px,3vmin,28px); }
+.ld-logo{
+  display:block; width:clamp(68px,12vmin,96px); height:auto;
+  transform:scale(.96); transition:transform .3s cubic-bezier(.2,.8,.2,1);
+}
+.ld-ghost{ fill:var(--ld-blue); opacity:.16; }
+.ld-ink{ fill:var(--ld-ivory); }
+.ld-draw{
+  fill:none; stroke:#fff; stroke-miterlimit:10;
+  stroke-dasharray:1 1; stroke-dashoffset:1;
+  transition:stroke-dashoffset .5s cubic-bezier(.3,.7,.2,1);
+}
+.ld-count{
+  font:500 12px/1 system-ui,-apple-system,'Segoe UI',sans-serif;
+  font-variant-numeric:tabular-nums; letter-spacing:.08em;
+}
+.ld-unit{ color:var(--ld-blue); margin-left:.15em; }
+
+.loader.is-leaving{ opacity:0; pointer-events:none; transition:opacity .4s ease-in-out .2s; }
+.is-leaving .ld-logo{ transform:none; }
+.is-leaving .ld-draw{ transition-duration:.2s; }
+
+/* While loading: no scrolling behind the overlay, and the hero entrance waits for the reveal */
+html.is-loading{ overflow:hidden; }
+.is-loading .hero > *{ animation-play-state:paused !important; }
+
+/* Reduced motion: whole logo from the start, only the number changes, no fade */
+@media (prefers-reduced-motion: reduce){
+  .ld-logo{ transform:none; }
+  .ld-draw{ stroke-dasharray:none; }
+  .ld-logo, .ld-draw, .loader.is-leaving{ transition:none; }
+}

@@ -1,0 +1,82 @@
+/* =====================================================
+   THEME LAYER: import last. Nav toggle + dark mode.
+   Dark mode is mostly token swaps; the rules below it cover the places where
+   the light layers use fixed whites.
+   ===================================================== */
+
+/* ---- Toggle button in the header ---- */
+.nav-actions{ display:flex; align-items:center; gap:12px; }
+.theme-toggle{
+  display:inline-grid; place-items:center; width:44px; height:44px; flex:0 0 auto;
+  border-radius:50%; cursor:pointer; /* look: buttons.css */
+}
+.tt-sun, html[data-theme="dark"] .tt-moon{ display:none; }
+html[data-theme="dark"] .tt-sun{ display:block; }
+.page-topbar .brand{ text-decoration:none; }
+.page-topbar .nav-actions{ margin-left:auto; }
+@media (max-width:980px){
+  .nav-actions{ margin-left:auto; gap:8px; }
+  .nav-actions .connect-btn{ margin-left:0; }
+}
+
+/* The ribbon replaces the old glows in the hero, and runs up under the header */
+.screen-hero{ overflow:visible; }
+.screen-hero::before, .hero::before{ content:none; }
+
+/* ---- Dark tokens ---- */
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#07090D; --surface:#11151D;
+  --mist:#1A2230; --mist-line:rgba(255,255,255,.10);
+  --text:#EEF2F8; --muted:#A9B4C6;
+  --accent:#7FA6E0; --accent-deep:#A3C0EC; --on-accent:#0B1018;
+  --error:#FF8A98; --ok:#3CCB92;
+  --line:rgba(190,210,245,.12);
+  --glass:rgba(255,255,255,.06); --glass-edge:rgba(255,255,255,.12);
+  --glass-card:rgba(20,25,35,.7);
+  --shadow-sm:0 1px 2px rgba(0,0,0,.3),0 4px 12px rgba(0,0,0,.25);
+  --shadow-md:0 2px 4px rgba(0,0,0,.3),0 12px 28px rgba(0,0,0,.35);
+  --shadow-lg:0 4px 8px rgba(0,0,0,.3),0 24px 48px rgba(0,0,0,.4);
+  --panel:linear-gradient(145deg, rgba(38,46,62,.72) 0%, rgba(20,25,35,.72) 48%, rgba(27,33,46,.72) 100%);
+  --panel-inner:linear-gradient(145deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+  --gloss:inset 0 1px 0 rgba(255,255,255,.10), inset 0 0 24px rgba(255,255,255,.02);
+  --float:0 2px 6px rgba(0,0,0,.25), 0 18px 48px rgba(0,0,0,.35);
+  --float-hover:0 4px 10px rgba(0,0,0,.3), 0 28px 64px rgba(0,0,0,.5);
+}
+
+/* ---- Dark: page + header ---- */
+html[data-theme="dark"] body{ background:var(--bg); }
+html[data-theme="dark"] .aurora i{ opacity:.12; }
+html[data-theme="dark"] ::selection{ background:rgba(127,166,224,.35); }
+html[data-theme="dark"] header.topbar, html[data-theme="dark"] header.topbar.scrolled{
+  background:linear-gradient(180deg, rgba(7,9,13,.72), rgba(7,9,13,.5));
+  border-bottom-color:rgba(255,255,255,.08);
+}
+html[data-theme="dark"] header.topbar::after{ box-shadow:0 10px 30px rgba(0,0,0,.4); }
+html[data-theme="dark"] .brand img{ filter:brightness(0) invert(.95); } /* navy mark -> near-white */
+
+/* ---- Dark: surfaces with fixed whites ---- */
+html[data-theme="dark"] .strip{ background:rgba(16,20,28,.6); box-shadow:var(--gloss); }
+html[data-theme="dark"] .mini-footer{ background:rgba(16,20,28,.5); }
+html[data-theme="dark"] :is(.eyebrow, .panel-status){
+  background:rgba(22,29,42,.78); box-shadow:inset 0 1px 0 rgba(255,255,255,.08), 0 4px 14px rgba(0,0,0,.25);
+}
+html[data-theme="dark"] .contact-form{ box-shadow:var(--gloss), 0 14px 40px rgba(0,0,0,.3); }
+html[data-theme="dark"] .contact-list li{ box-shadow:var(--gloss); }
+html[data-theme="dark"] :is(.field input, .field select, .field textarea){
+  background-color:rgba(255,255,255,.05); border-color:rgba(190,210,245,.2); box-shadow:none;
+}
+html[data-theme="dark"] :is(.field input, .field select, .field textarea):focus{ border-color:var(--accent); box-shadow:0 0 0 4px rgba(127,166,224,.2); }
+html[data-theme="dark"] .field.invalid :is(input, select, textarea){ border-color:var(--error); }
+html[data-theme="dark"] :is(.field input, .field textarea)::placeholder{ color:#93A0B5; }
+html[data-theme="dark"] .field select{
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A9B4C6' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M6 9l6 6 6-6'/></svg>");
+}
+html[data-theme="dark"] .field select option{ background:#11151D; color:#EEF2F8; }
+
+/* Wordmark signal rings + hero badges */
+html[data-theme="dark"] .wordmark .accent-dot{ box-shadow:0 0 .12em rgba(127,166,224,.7); }
+html[data-theme="dark"] .wordmark .accent-dot::before, html[data-theme="dark"] .wordmark .accent-dot::after{ border-color:rgba(127,166,224,.6); }
+html[data-theme="dark"] .glow-badge{ --ink:#A3C0EC; }
+html[data-theme="dark"] .glow-badge[data-tone="lavender"]{ --ink:#BDB4F2; }
+html[data-theme="dark"] .glow-badge[data-tone="aqua"]{ --ink:#8FD3DD; }
